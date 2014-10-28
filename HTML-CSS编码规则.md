@@ -120,16 +120,60 @@ HTML合法性测试工具：[W3C HTML validator](validator.w3.org/nu/)
 ```
 
 ### 关注点分离
-保持结构（HTML标记）、呈现（样式）、和行为（脚本）严格分离，并最小化三者的相互作用。利于维护、扩展。
-* 结构：全部写到HTML文件中
-* 样式：全部写到CSS文件中
-* 行为：全部写到JS文件中
+保持结构（HTML标记）、外观（CSS样式）、行为（脚本）严格分离，并最小化三者的相互作用。利于维护、扩展。
+* 结构代码：全部写到HTML文件中
+* 外观代码：全部写到CSS文件中
+* 行为代码：全部写到JS文件中
+
+### 实体引用（HTML转义字符）
+普通字符不要使用实体引用，HTML保留字符（如：<、>、&）、不可视字符（如：空格）使用实体引用。
+
+### 可选标签
+省略可选的标签？可以减小文件尺寸、增加代码可读性。
+
+[HTML5 specification](http://www.whatwg.org/specs/web-apps/current-work/multipage/syntax.html#syntax-tag-omission)定义了哪些标签是可以被省略的。
+
+基于一致性和简单的原则，最好是省略所有的可选标签，而不只是一两个。
 
 ```
 <!-- 不推荐 -->
-<img src="spreadsheet.png">
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Spending money, spending bytes</title>
+  </head>
+  <body>
+    <p>Sic.</p>
+  </body>
+</html>
 <!-- 推荐 -->
-<img src="spreadsheet.png" alt="Spreadsheet screenshot.">
+<!DOCTYPE html>
+<title>Saving money, saving bytes</title>
+<p>Qed.
+```
+
+### 资源类型属性style
+省略可选的标签？可以减小文件尺寸、增加代码可读性。
+
+[HTML5 specification](http://www.whatwg.org/specs/web-apps/current-work/multipage/syntax.html#syntax-tag-omission)定义了哪些标签是可以被省略的。
+
+基于一致性和简单的原则，最好是省略所有的可选标签，而不只是一两个。
+
+```
+<!-- 不推荐 -->
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Spending money, spending bytes</title>
+  </head>
+  <body>
+    <p>Sic.</p>
+  </body>
+</html>
+<!-- 推荐 -->
+<!DOCTYPE html>
+<title>Saving money, saving bytes</title>
+<p>Qed.
 ```
 
 ## 参考
