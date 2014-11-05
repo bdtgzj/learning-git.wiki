@@ -682,31 +682,31 @@ AA_SubClass.prototype.method = function() {
 * Number
     * 1、1.0、-5、1e5、Math.PI
 * String
-    * 'Hello'、new String('World')、new String(42)
+    * 'Hello'、`new String('World')`、`new String(42)`
 * Array
-    * ['foo', 0.3, null]、[['one', 'two', 'three'], ['foo', 'bar']]
+    * `['foo', 0.3, null]、[['one', 'two', 'three'], ['foo', 'bar']]`
 * Object
-    * {foo: 'abc', bar: 123, baz: null}、var obj = {}; obj[1] = 'bar';
+    * `{foo: 'abc', bar: 123, baz: null}、var obj = {}; obj[1] = 'bar';`
 * Function
-    * function(x, y) { return x * y; }
+    * `function(x, y) { return x * y; }`
 * Date
-    * new Date()
+    * `new Date()`
 * RegExp
-    * new RegExp('hello')、/world/g
+    * `new RegExp('hello')、/world/g`
 * null
 * undefined
 * void
-    * function f() { return; }
+    * `function f() { return; }`
 * 自定义类型
-    * function SomeClass() {} new SomeClass();
+    * `function SomeClass() {} new SomeClass();`
 * 枚举
-    * var MyEnum = { BLUE: '#0000dd', RED: '#dd0000' };
+    * `var MyEnum = { BLUE: '#0000dd', RED: '#dd0000' };`
 * Element
-    * document.createElement('div')
+    * `document.createElement('div')`
 * Node
-    * document.body.firstChild
+    * `document.body.firstChild`
 * HTMLInputElement
-    * htmlDocument.getElementsByTagName('input')[0]
+    * `htmlDocument.getElementsByTagName('input')[0]`
 
 类型转换（type cast）
 =======================
