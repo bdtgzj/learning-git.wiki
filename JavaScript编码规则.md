@@ -3,13 +3,13 @@ JavaScript编码规则
 目的：改善协作编码、代码质量。
 
 var
-=======================
+-----------------------
 声明变量必须用var。
 
 防止变量变为全局变量，污染全局环境。
 
 常量
-=======================
+-----------------------
 基本类型number、string、boolean是常量值。对象更应该是常量值。
 
 ### 命名
@@ -36,7 +36,7 @@ goog.example.TIMEOUT_IN_MILLISECONDS = 60;
 一致的，只不过IE不支持const，所以不要使用const来声明常量。
 
 封号
-=======================
+-----------------------
 语句末尾必须加封号。
 
 防止意外错误。
@@ -69,11 +69,11 @@ var x = {
 ```
 
 嵌套函数
-=======================
+-----------------------
 很好，很强大。
 
 代码块中声明函数
-=======================
+-----------------------
 虽然大多数脚本引擎支持，但是ECMAScript标准不支持，ECMAScript标准支持在脚本or函数中声明函数；
 
 ```
@@ -88,13 +88,13 @@ if (x) {
 ```
 
 异常
-=======================
+-----------------------
 不需要自定义异常。
 
 注意异步函数调用后的异常捕获。
 
 标准API
-=======================
+-----------------------
 尽量使用标准API，利于移植（portability）、兼容（compatibility）。
 
 ```
@@ -105,7 +105,7 @@ string.charAt(3)
 ```
 
 封装基本类型为对象
-=======================
+-----------------------
 禁止。因为会引起混乱。
 
 ```
@@ -116,7 +116,7 @@ if (x) {
 ```
 
 多级原型继承
-=======================
+-----------------------
 不推荐。因为容易出错，建议用第三方API，如：goog.inherits()。
 
 ```
@@ -131,7 +131,7 @@ D.prototype.method = function() {
 ```
 
 类方法、属性定义
-=======================
+-----------------------
 * 方法定义：依附于原型对象（prototype）。
 * 属性定义：定义在构造函数中。
 
@@ -151,7 +151,7 @@ function Foo() {
 Current JavaScript engines optimize based on the "shape" of an object, adding a property to an object (including overriding a value set on the prototype) changes the shape and can degrade performance. 详见：https://developers.google.com/v8/design#prop_access
 
 delete
-=======================
+-----------------------
 避免在对象上使用delete，因为删除对象属性（更改对象属性个数）比给对象属性重新赋值慢。
 
 ```
@@ -168,7 +168,7 @@ Foo.prototype.dispose = function() {
 注：特殊情况除外，比如：`if (key in obj)`
 
 closures
-=======================
+-----------------------
 小心使用。
 
 ```
@@ -192,7 +192,7 @@ function bar(a, b) {
 注：function() {} 就称为closure。
 
 eval
-=======================
+-----------------------
 仅用于 code loaders 和 REPL (Read–eval–print loop)
 
 危险，一旦用户输入的字符串被执行。
@@ -215,7 +215,7 @@ var email = userInfo['email'];
 ```
 
 with
-=======================
+-----------------------
 不要使用with。
 
 因为对象中的属性会跟局部变量相冲突，导致语义的混乱。
@@ -231,7 +231,7 @@ with (foo) {
 ```
 
 this
-=======================
+-----------------------
 仅在构造函数、对象方法、closure方法中使用。
 
 因为this太灵活，使用中很容易出错，不同语义环境下会指向不同的对象，以下是可能会指向的对象：
@@ -242,7 +242,7 @@ this
 * 使用call()或apply()方法的对象
 
 for-in
-=======================
+-----------------------
 仅用于object/map/hash。
 
 不要用于Array，因为for-in是用来循环展现对象（及原型链）的key属性值的，如果某数组被附属了key-value，或者数组原型被扩展了，那么数组的key属性、原型对象上的属性都会被循环呈现；
@@ -268,7 +268,7 @@ printArray(a);  // 只会打印出0123；
 ```
 
 数组
-=======================
+-----------------------
 仅通过数字index来设置、引用数组元素。非数字index仅用于扩展对象。
 
 ```
@@ -280,7 +280,7 @@ a[0] = 4;
 ```
 
 多行字符串
-=======================
+-----------------------
 不要使用“多行字符串”语法，因为ECMAScript不支持，且符号\前后的空白字符容易引起错误。
 
 ```
@@ -301,7 +301,7 @@ var myString = 'A rather long string of English text, an error message ' +
 ```
 
 数组和对象字面值
-=======================
+-----------------------
 使用字面值创建数组或对象，而非使用构造函数。
 
 ```
@@ -325,11 +325,11 @@ var o2 = {
 ```
 
 修改内建对象原型
-=======================
+-----------------------
 禁止修改内建对象的prototype属性：Object.prototype、Array.prototype、Function.prototype
 
 IE条件注释
-=======================
+-----------------------
 不要使用IE条件注释，因为会改变JavaScript语法树，妨碍自动化工具。
 
 ```
@@ -340,7 +340,7 @@ var f = function () {
 ```
 
 命名
-=======================
+-----------------------
 * 文件名：filenameslikethis.js、filenames-like-this.js
 * 变量名：variableNamesLikeThis
 * 函数名：functionNamesLikeThis
@@ -437,7 +437,7 @@ myapp.main = function() {
 ```
 
 自定义toString()方法
-=======================
+-----------------------
 可以自定义toString()方法来字符串化对象，但是必须满足2个条件
 1. 必须成功
 2. 无副作用（side-effects）
@@ -446,13 +446,13 @@ For example, if toString() calls a method that does an assert, assert might try 
 
 
 明确作用域（Explicit scope）
-=======================
+-----------------------
 增加可移植性。
 
 For example, don't rely on window being in the scope chain. You might want to use your function in another application for which window is not the content window.
 
 缩进
-=======================
+-----------------------
 使用2个空格，不使用tab
 ```
 if (something) {
@@ -463,7 +463,7 @@ if (something) {
 ```
 
 对象、数组初始化
-=======================
+-----------------------
 
 ```
 /* 单行 */
@@ -512,7 +512,7 @@ WRONG_Object.prototype = {
 ```
 
 函数参数
-=======================
+-----------------------
 尽量写在同一行上，如果一行超过80字符（80-column），则分行写：
 * 节省空间：每行占80个字符
 * 增加可读性：一行一个参数
@@ -543,7 +543,7 @@ function bar(veryDescriptiveArgumentNumberOne,
 ```
 
 匿名函数作为参数
-=======================
+-----------------------
 为了方便阅读匿名函数，匿名函数体靠左边缩进2空格，或者对齐function关键词左边缩进2空格。
 ```
 prefix.something.reallyLongFunctionName('whatever', function(a1, a2) {
@@ -562,7 +562,7 @@ var names = prefix.something.myExcellentMapFunction(
 ```
 
 空白行
-=======================
+-----------------------
 使用空白行来分组逻辑相关的代码。
 ```
 doSomethingTo(x);
@@ -575,7 +575,7 @@ andNowWith(z);
 ```
 
 二元、三元运算符（Binary and Ternary Operators）
-=======================
+-----------------------
 运算符始终放在开始行。
 ```
 // All on one line if it will fit.
@@ -597,17 +597,17 @@ var x = foo.bar().
 ```
 
 圆括号（Parentheses）
-=======================
+-----------------------
 * 不要滥用。
 * 一元操作符（delete, typeof, void）不要使用圆括号。
 * 关键词（return, throw, case, in, new）后不要使用圆括号。
 
 字符串引号
-=======================
+-----------------------
 使用单引号，方便创建HTML字符串。
 
 封装性（public、protected、private）
-=======================
+-----------------------
 使用JSDoc注解来表明封装性。
 
 ### @private注解
@@ -675,7 +675,7 @@ AA_SubClass.prototype.method = function() {
 ```
 
 类型
-=======================
+-----------------------
 变量类型需用JSDoc注解来明确说明。
 * Boolean
     * true、false、Boolean(0)
@@ -709,7 +709,7 @@ AA_SubClass.prototype.method = function() {
     * `htmlDocument.getElementsByTagName('input')[0]`
 
 类型转换（type cast）
-=======================
+-----------------------
 在不能精确推导出类型的地方，使用JSDoc注解来明确类型。
 
 ```
@@ -717,7 +717,7 @@ AA_SubClass.prototype.method = function() {
 ```
 
 可空（Nullable ）、可选（Optional）、未定义（undefined）
-=======================
+-----------------------
 使用JSDoc注解来声明参数可空（Nullable ）、可选（Optional）
 * @param {Object}    可null，不可undefined
 * @param {!Object}   不可null，不可undefined
@@ -788,7 +788,7 @@ function strangeButTrue(nonNull, mayBeNull, opt_nonNull, opt_mayBeNull) {
 ```
 
 注释
-=======================
+-----------------------
 使用JSDoc，语法基于JavaDoc，好多工具从注释中提取元数据来做代码验证和优化。
 
 文件、类、方法、属性、函数、参数、返回值都应该有详细的文字描述。
@@ -848,7 +848,7 @@ project.MyClass = function() {
 ```
 
 小技巧
-=======================
+-----------------------
 ### 布尔表达式中的值
 * null、undefined、''、0 被认为false
 * '0'、[]、{} 被认为true
@@ -950,5 +950,5 @@ for (var child = parentNode.firstChild; child; child = child.nextSibling) {
 ```
 
 参考引用
-=======================
+-----------------------
 * [Google JavaScript Style Guide](https://google-styleguide.googlecode.com/svn/trunk/javascriptguide.xml)
