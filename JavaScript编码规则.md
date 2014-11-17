@@ -186,8 +186,9 @@ function bar(a, b) {
 }
 ```
 
-* 不推荐：element.onclick事件触发后，牵涉到`function() {}` 和 `function foo(element, a, b) {}`，作用域foo始终无法被垃圾收集。且是循环引用，a memory leak。
-* 推荐：element.onclick事件触发后，只牵涉到`function() {}`。
+不推荐：element.onclick事件触发后，牵涉到`function() {}` 和 `function foo(element, a, b) {}`，作用域foo始终无法被垃圾收集。且是循环引用，a memory leak。
+
+推荐：element.onclick事件触发后，只牵涉到`function() {}`。
 
 注：function() {} 就称为closure。
 
@@ -387,10 +388,11 @@ sloth.sleep = function() {
 ```
 
 ### 别名
-* 给长命名建立本地别名
-* 既然是本地别名，就需要包含在函数中，禁止创建全局别名。
-* 避免访问别名属性，除非别名是枚举类型（enum）。
-* 不要给命名空间建立别名。（可以使用[goog-scope](https://google-styleguide.googlecode.com/svn/trunk/javascriptguide.xml#goog-scope)来建立）
+给长命名建立本地别名
+
+既然是本地别名，就需要包含在函数中，禁止创建全局别名。
+
+不要给命名空间建立别名。（可以使用[goog-scope](https://google-styleguide.googlecode.com/svn/trunk/javascriptguide.xml#goog-scope)来建立）
 
 ```
 /**
@@ -417,6 +419,8 @@ myapp.main = function() {
   staticHelper(new MyClass());
 };
 ```
+
+避免访问别名属性，除非别名是枚举类型（enum）。
 
 ```
 /** @enum {string} 枚举类型 */
@@ -454,6 +458,7 @@ For example, don't rely on window being in the scope chain. You might want to us
 缩进
 -----------------------
 使用2个空格，不使用tab
+
 ```
 if (something) {
   // ...
@@ -495,8 +500,7 @@ goog.dom.createDom(goog.dom.TagName.DIV, {
   className: 'some-css-class',
   style: 'display:none'
 }, 'Hello, world!');
-```
-```
+
 /* 推荐（非对齐初始化） */
 CORRECT_Object.prototype = {
   a: 0,
@@ -545,6 +549,7 @@ function bar(veryDescriptiveArgumentNumberOne,
 匿名函数作为参数
 -----------------------
 为了方便阅读匿名函数，匿名函数体靠左边缩进2空格，或者对齐function关键词左边缩进2空格。
+
 ```
 prefix.something.reallyLongFunctionName('whatever', function(a1, a2) {
   if (a1.equals(a2)) {
@@ -564,6 +569,7 @@ var names = prefix.something.myExcellentMapFunction(
 空白行
 -----------------------
 使用空白行来分组逻辑相关的代码。
+
 ```
 doSomethingTo(x);
 doSomethingElseTo(x);
@@ -577,6 +583,7 @@ andNowWith(z);
 二元、三元运算符（Binary and Ternary Operators）
 -----------------------
 运算符始终放在开始行。
+
 ```
 // All on one line if it will fit.
 var x = a ? b : c;
@@ -677,6 +684,7 @@ AA_SubClass.prototype.method = function() {
 类型
 -----------------------
 变量类型需用JSDoc注解来明确说明。
+
 * Boolean
     * true、false、Boolean(0)
 * Number
@@ -753,9 +761,7 @@ function MyClass(value) {
    */
   this.myValue_ = value;
 }
-```
 
-```
 /* 注解：参数opt_value可选。可能值为：Object, null, undefined。 */
 /**
  * Some class, initialized with an optional value.
@@ -770,9 +776,7 @@ function MyClass(opt_value) {
    */
   this.myValue_ = opt_value;
 }
-```
 
-```
 /**
  * Takes four arguments, two of which are nullable, and two of which are
  * optional.
@@ -797,6 +801,7 @@ function strangeButTrue(nonNull, mayBeNull, opt_nonNull, opt_mayBeNull) {
 
 ### 文件注释
 简述文件内容、依赖、兼容性等。版权公告和作者信息是可选的。
+
 ```
 /**
  * @fileoverview Description of file, its uses and information
@@ -806,6 +811,7 @@ function strangeButTrue(nonNull, mayBeNull, opt_nonNull, opt_mayBeNull) {
 
 ### 类注释
 描述类和构造函数。
+
 ```
 /**
  * Class making something fun and easy.
@@ -822,6 +828,7 @@ goog.inherits(project.MyClass, goog.Disposable);
 
 ### 方法、函数注释
 描述方法、参数、返回值。
+
 ```
 /**
  * Operates on an instance of MyClass and returns something.
@@ -873,9 +880,8 @@ if (val) {
 }
 /* 推荐 */
 return val ? foo() : bar();
-```
 
-```
+/* 推荐 */
 var html = '<input type="checkbox"' +
     (isChecked ? ' checked' : '') +
     (isEnabled ? '' : ' disabled') +
@@ -928,6 +934,7 @@ node && node.kids && node.kids[index] && foo(node.kids[index]);
 ```
 
 ### 遍历节点
+
 ```
 /* 不推荐 */
 var paragraphs = document.getElementsByTagName('p');
@@ -942,6 +949,7 @@ for (var i = 0, paragraph; paragraph = paragraphs[i]; i++) {
 ```
 
 通过firstChild和nextSibling来遍历节点
+
 ```
 var parentNode = document.getElementById('foo');
 for (var child = parentNode.firstChild; child; child = child.nextSibling) {

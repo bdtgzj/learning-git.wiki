@@ -315,9 +315,7 @@ abstract class ClassName
 bar();
 $foo->bar($arg1);
 Foo::bar($arg2, $arg3);
-```
 
-```
 <?php
 $foo->bar(
     $longArgument,
@@ -421,6 +419,7 @@ Closures
 * function后必须有一个空格，use前后必须各有一个空格。
 * 首大括号不独占一行，尾大括号独占一行。
 * 带默认值的闭包参数必须在参数列表的最后。
+
 ```
 <?php
 $closureWithArgs = function ($arg1, $arg2) {
